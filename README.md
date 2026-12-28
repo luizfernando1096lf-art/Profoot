@@ -1,4 +1,4 @@
-﻿# Profoot - Gerenciador de Futebol Brasileiro
+# Profoot - Gerenciador de Futebol Brasileiro
 
 [![Testes](https://github.com/luizfernando1096lf-art/Profoot/actions/workflows/tests.yml/badge.svg)](https://github.com/luizfernando1096lf-art/Profoot/actions/workflows/tests.yml)
 [![Godot](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
@@ -6,9 +6,21 @@
 
 Profoot é um jogo de gerenciamento de futebol (manager) no estilo Brasfoot/Elifoot/Football Manager, focado no cenário brasileiro. Construído com Godot Engine 4.7 (GDScript).
 
+## Screenshots
+
+| Menu Principal | Seleção de Clube |
+|---|---|
+| ![Menu Principal](docs/screenshots/main_menu.png) | ![Seleção de Clube](docs/screenshots/club_selection.png) |
+| **Painel Principal** | **Copa do Brasil** |
+| ![Painel Principal](docs/screenshots/dashboard.png) | ![Copa do Brasil](docs/screenshots/copa_do_brasil.png) |
+| **Elenco e Tática** | **Classificação** |
+| ![Elenco e Tática](docs/screenshots/squad.png) | ![Classificação](docs/screenshots/standings.png) |
+| **Transferências** | **Finanças** |
+| ![Transferências](docs/screenshots/transfers.png) | ![Finanças](docs/screenshots/finances.png) |
+
 ## Como Jogar
 
-1. Baixe a versão mais recente em [Releases](../../releases) (ou gere o executável localmente — veja [Build](#build)) e execute `Profoot.exe`
+1. Baixe a versão mais recente em [Releases](../../releases) (ou gere o executável localmente — veja [Build](#build)). Extraia o zip ou mantenha `Profoot.exe` e `Profoot.pck` na mesma pasta e execute `Profoot.exe`
 2. **Menu Principal**: Novo Jogo > Selecione um clube brasileiro (Série A, B ou C)
 3. **Montagem do Elenco**: Escolha formação (4-4-2, 4-3-3, etc.) e defina os 11 titulares
 4. **Dashboard**: Central de comando com sidebar de navegação
@@ -133,10 +145,13 @@ A suite usa apenas o slot de teste 98 (reservado) e remove o arquivo ao final. O
 ```
 ProfootGodot/
 ├── .github/
-│   ├── workflows/tests.yml     # CI: executa os testes headless
+│   ├── workflows/
+│   │   ├── tests.yml           # CI: executa os testes headless
+│   │   └── release.yml         # Publica a release ao enviar uma tag v*
 │   ├── ISSUE_TEMPLATE/         # Templates de bug e sugestão
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── assets/              # Fontes e recursos visuais
+├── docs/screenshots/    # Capturas de tela usadas no README
 ├── scenes/
 │   ├── main_menu.tscn
 │   └── ui/              # Telas do jogo (tscn)
@@ -231,6 +246,15 @@ Pré-requisito: templates de exportação da Godot 4.7 instalados (Editor > Gere
 
 ```
 Godot_v4.7-stable_win64.exe --headless --export-release "Windows Desktop" --path .
+```
+
+### Release automática
+
+Ao enviar uma tag `v*`, o workflow [release.yml](.github/workflows/release.yml) roda os testes, exporta o jogo para Windows e publica a release com `Profoot.exe`, `Profoot.pck` e um zip pronto para download:
+
+```bash
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 ## Contribuindo

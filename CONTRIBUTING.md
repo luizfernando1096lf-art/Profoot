@@ -1,4 +1,4 @@
-﻿# Contribuindo com o Profoot
+# Contribuindo com o Profoot
 
 Obrigado pelo interesse em contribuir! Este documento descreve o fluxo de trabalho e as convenções do projeto.
 
@@ -65,6 +65,17 @@ Use mensagens claras e curtas, de preferência no padrão [Conventional Commits]
 - **Bug**: descreva o que aconteceu, o que era esperado e o passo a passo para reproduzir; inclua versão do jogo/SO e, se possível, prints ou logs.
 - **Sugestão**: explique o problema que a ideia resolve e como ela se encaixa no jogo.
 - Verifique se já existe uma issue semelhante antes de abrir uma nova.
+
+## Publicando uma release
+
+Mantenedores publicam uma nova versão enviando uma tag `v*` a partir da `main`:
+
+```bash
+git tag v0.1.1
+git push origin v0.1.1
+```
+
+O workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) roda os testes, exporta o jogo para Windows e cria a release no GitHub com o zip e os executáveis anexados. Também é possível disparar o workflow manualmente pela aba **Actions** (útil para gerar um rascunho antes de publicar).
 
 ## Código de Conduta
 
