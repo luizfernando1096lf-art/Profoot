@@ -80,7 +80,7 @@ jobs:
       - name: Empacotar build
         run: |
           cd build
-          zip -j "Profoot-windows-x86_64.zip" Profoot.exe Profoot.pck Profoot.console.exe
+          zip -j "Profoot-windows-x86_64.zip" Profoot.exe Profoot.pck
 
       - name: Publicar release
         env:
@@ -92,12 +92,11 @@ jobs:
           ## Download
           - **Profoot-windows-x86_64.zip** — extraia e execute `Profoot.exe`.
           - **Profoot.exe** + **Profoot.pck** — alternativa ao zip: mantenha os dois arquivos na mesma pasta e execute `Profoot.exe`.
-          - **Profoot.console.exe** (opcional) — versão com console para ver logs.
 
           ## Requisitos
           - Windows 10/11 (64 bits), placa de vídeo com suporte a Vulkan
           EOF
-          args=(release create "$RELEASE_TAG" --title "Profoot $RELEASE_TAG" --notes-file release_notes.md --generate-notes build/Profoot-windows-x86_64.zip build/Profoot.exe build/Profoot.pck build/Profoot.console.exe)
+          args=(release create "$RELEASE_TAG" --title "Profoot $RELEASE_TAG" --notes-file release_notes.md --generate-notes build/Profoot-windows-x86_64.zip build/Profoot.exe build/Profoot.pck)
           if [ "$RELEASE_DRAFT" = "true" ]; then
             args+=(--draft)
           fi
