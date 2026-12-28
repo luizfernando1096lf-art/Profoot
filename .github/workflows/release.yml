@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout do repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Definir tag da release
         id: release
@@ -48,7 +48,7 @@ jobs:
 
       - name: Cache dos templates de exportação (Windows x86_64)
         id: cache-templates
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.local/share/godot/export_templates/4.7.stable/windows_release_x86_64.exe
@@ -73,7 +73,9 @@ jobs:
         run: ./godot --headless --path . res://tests/test_runner.tscn
 
       - name: Exportar build Windows
-        run: ./godot --headless --path . --export-release "Windows Desktop" build/Profoot.exe
+        run: |
+          mkdir -p build
+          ./godot --headless --path . --export-release "Windows Desktop" build/Profoot.exe
 
       - name: Empacotar build
         run: |
