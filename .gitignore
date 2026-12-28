@@ -1,0 +1,23 @@
+# Godot 4 - cache do editor e importações (gerado automaticamente)
+.godot/
+*.translation
+
+# Builds exportados (distribuídos via GitHub Releases)
+build/
+export_credentials.cfg
+
+# Saves locais
+saves/
+*.save
+
+# Sistemas operacionais
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

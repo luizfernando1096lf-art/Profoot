@@ -1,0 +1,441 @@
+class_name RealPlayerDatabase
+extends RefCounted
+
+# [name, age, pos, nat, pace, shoot, pass, drib, def, phys, potential]
+static func get_club_players(club_short: String) -> Array:
+	match club_short:
+		"FLA": return _flamengo()
+		"PAL": return _palmeiras()
+		"SAN": return _santos()
+		"SAO": return _saopaulo()
+		"COR": return _corinthians()
+		"GRE": return _gremio()
+		"INT": return _internacional()
+		"CRU": return _cruzeiro()
+		"CAM": return _atletico_mg()
+		"FLU": return _fluminense()
+		"BOT": return _botafogo()
+		"VAS": return _vasco()
+		"BAH": return _bahia()
+		"SPO": return _sport_recife()
+		"FOR": return _fortaleza()
+		"CEA": return _ceara()
+		"CAP": return _athletico()
+		"CFC": return _coritiba()
+		"GOI": return _goias()
+		"CUI": return _cuiaba()
+	return []
+
+static func _palmeiras() -> Array:
+	var p = []
+	p.append(["Vitor Roque", 21, 3, "BRA", 15, 19, 12, 16, 6, 14, 88])
+	p.append(["Flaco Lopez", 25, 3, "ARG", 14, 18, 11, 15, 7, 13, 86])
+	p.append(["Andreas Pereira", 30, 2, "BRA", 12, 14, 18, 15, 11, 12, 84])
+	p.append(["Felipe Anderson", 31, 2, "BRA", 13, 13, 17, 16, 9, 11, 82])
+	p.append(["Allan", 29, 2, "BRA", 11, 10, 14, 12, 14, 15, 81])
+	p.append(["Marlon Freitas", 31, 2, "BRA", 11, 10, 15, 12, 14, 14, 80])
+	p.append(["Gustavo Gomez", 31, 1, "PAR", 10, 8, 9, 7, 17, 16, 83])
+	p.append(["Murilo", 29, 1, "BRA", 11, 8, 10, 8, 16, 15, 82])
+	p.append(["Piquerez", 26, 1, "URU", 14, 9, 12, 11, 14, 13, 81])
+	p.append(["Khellven", 24, 1, "BRA", 15, 8, 11, 11, 13, 13, 79])
+	p.append(["Carlos Miguel", 26, 0, "BRA", 7, 4, 6, 5, 16, 17, 82])
+	p.append(["Lomba", 28, 0, "BRA", 8, 4, 7, 5, 14, 15, 78])
+	p.append(["Anibal Moreno", 25, 2, "ARG", 12, 11, 13, 11, 15, 15, 80])
+	p.append(["Rony", 29, 3, "BRA", 14, 15, 10, 14, 6, 11, 77])
+	p.append(["Giay", 22, 1, "ARG", 14, 7, 10, 10, 12, 12, 75])
+	p.append(["Benedetti", 22, 2, "BRA", 12, 11, 13, 12, 10, 12, 74])
+	p.append(["Vanderlan", 22, 1, "BRA", 13, 7, 10, 10, 12, 12, 74])
+	p.append(["Fabinho", 23, 2, "BRA", 11, 10, 13, 11, 12, 13, 75])
+	p.append(["Luis Guilherme", 20, 2, "BRA", 14, 12, 11, 14, 7, 10, 76])
+	p.append(["Thalys", 20, 3, "BRA", 14, 13, 10, 13, 6, 10, 73])
+	p.append(["Kaique", 21, 0, "BRA", 7, 3, 6, 5, 13, 14, 75])
+	p.append(["Naves", 22, 1, "BRA", 11, 6, 9, 8, 13, 13, 73])
+	return p
+
+static func _flamengo() -> Array:
+	var p = []
+	p.append(["Pedro", 28, 3, "BRA", 13, 19, 13, 15, 7, 14, 88])
+	p.append(["Bruno Henrique", 35, 3, "BRA", 14, 16, 11, 14, 7, 12, 82])
+	p.append(["De Arrascaeta", 30, 2, "URU", 13, 15, 18, 17, 9, 11, 86])
+	p.append(["Jorginho", 34, 2, "ITA", 10, 11, 16, 13, 13, 12, 80])
+	p.append(["Pulgar", 30, 2, "CHI", 11, 10, 14, 11, 15, 14, 80])
+	p.append(["Samuel Lino", 25, 3, "BRA", 15, 14, 13, 16, 8, 12, 81])
+	p.append(["Carrascal", 27, 2, "COL", 13, 13, 15, 16, 8, 11, 79])
+	p.append(["Leo Pereira", 30, 1, "BRA", 11, 8, 10, 8, 16, 15, 81])
+	p.append(["Leo Ortiz", 30, 1, "BRA", 10, 8, 11, 8, 16, 14, 80])
+	p.append(["Alex Sandro", 35, 1, "BRA", 12, 8, 11, 10, 14, 13, 78])
+	p.append(["Varela", 27, 1, "URU", 14, 7, 10, 10, 13, 13, 77])
+	p.append(["Rossi", 31, 0, "ARG", 8, 4, 7, 5, 15, 15, 78])
+	p.append(["Gerson", 28, 2, "BRA", 12, 12, 16, 14, 12, 14, 82])
+	p.append(["Luiz Araujo", 28, 3, "BRA", 14, 13, 12, 14, 8, 11, 76])
+	p.append(["Michael", 30, 3, "BRA", 16, 13, 11, 15, 6, 10, 77])
+	p.append(["Danilo", 24, 1, "BRA", 13, 7, 10, 9, 14, 12, 76])
+	p.append(["Erick", 23, 2, "BRA", 12, 10, 12, 11, 12, 13, 75])
+	p.append(["Lorran", 19, 2, "BRA", 13, 11, 12, 13, 8, 9, 74])
+	p.append(["Matheus Cunha", 23, 0, "BRA", 8, 4, 7, 5, 14, 14, 76])
+	p.append(["Cleiton", 28, 1, "BRA", 10, 7, 9, 7, 14, 13, 75])
+	p.append(["Igor Jesus", 23, 1, "BRA", 11, 6, 9, 8, 13, 13, 73])
+	return p
+
+static func _fluminense() -> Array:
+	var p = []
+	p.append(["Fabio", 45, 0, "BRA", 6, 4, 7, 5, 16, 16, 80])
+	p.append(["Guilherme Arana", 29, 1, "BRA", 14, 9, 13, 12, 14, 13, 82])
+	p.append(["Samuel Xavier", 34, 1, "BRA", 12, 7, 11, 10, 14, 13, 77])
+	p.append(["Freytes", 24, 1, "ARG", 13, 8, 10, 9, 14, 14, 78])
+	p.append(["Jemmes", 26, 1, "BRA", 11, 7, 9, 8, 15, 14, 77])
+	p.append(["Martinelli", 25, 2, "BRA", 12, 10, 14, 11, 13, 13, 78])
+	p.append(["Hercules", 24, 2, "BRA", 13, 11, 12, 11, 13, 14, 77])
+	p.append(["Savarino", 29, 2, "VEN", 15, 14, 14, 16, 8, 11, 81])
+	p.append(["Serna", 27, 3, "COL", 15, 13, 11, 14, 7, 11, 76])
+	p.append(["Canobbio", 27, 3, "URU", 15, 13, 12, 14, 7, 11, 77])
+	p.append(["Everaldo", 33, 3, "BRA", 13, 15, 10, 13, 7, 12, 76])
+	p.append(["John Kennedy", 23, 3, "BRA", 13, 16, 11, 13, 7, 12, 79])
+	p.append(["Soteldo", 29, 3, "VEN", 16, 13, 14, 18, 5, 8, 80])
+	p.append(["Luciano Acosta", 30, 2, "ARG", 14, 15, 16, 16, 8, 10, 82])
+	p.append(["Terans", 30, 2, "URU", 12, 14, 15, 14, 9, 11, 80])
+	p.append(["Gabriel Fuentes", 29, 1, "COL", 13, 8, 11, 10, 13, 13, 76])
+	p.append(["Bernal", 22, 2, "URU", 12, 10, 12, 10, 13, 13, 75])
+	p.append(["Vitor Hugo", 33, 1, "BRA", 10, 7, 9, 7, 15, 15, 77])
+	p.append(["Riquelme Felipe", 23, 3, "BRA", 14, 12, 10, 13, 6, 10, 72])
+	p.append(["Isaque", 23, 3, "BRA", 13, 11, 10, 12, 6, 10, 71])
+	return p
+
+static func _athletico() -> Array:
+	var p = []
+	p.append(["Kevin Viveros", 26, 3, "COL", 15, 18, 11, 15, 7, 13, 85])
+	p.append(["Julimar", 24, 3, "BRA", 14, 14, 11, 13, 7, 11, 76])
+	p.append(["Bruno Zapelli", 25, 2, "ARG", 12, 13, 15, 14, 10, 12, 79])
+	p.append(["Felipinho", 23, 2, "BRA", 14, 11, 13, 13, 10, 11, 76])
+	p.append(["Portilla", 26, 2, "COL", 11, 10, 13, 11, 14, 14, 78])
+	p.append(["Jadson", 25, 2, "BRA", 12, 10, 13, 11, 13, 13, 76])
+	p.append(["Benavidez", 27, 1, "PAR", 13, 8, 12, 10, 14, 14, 79])
+	p.append(["Lucas Esquivel", 23, 1, "ARG", 14, 8, 11, 10, 13, 12, 76])
+	p.append(["Arthur Dias", 24, 1, "BRA", 12, 7, 9, 8, 14, 14, 76])
+	p.append(["Carlos Teran", 25, 1, "COL", 11, 7, 9, 7, 15, 15, 78])
+	p.append(["Santos", 34, 0, "BRA", 7, 4, 7, 5, 15, 15, 78])
+	p.append(["Mycael", 22, 0, "BRA", 8, 4, 7, 5, 14, 14, 76])
+	p.append(["Cuello", 24, 3, "ARG", 15, 13, 11, 14, 7, 10, 75])
+	p.append(["Erick Carvalho", 23, 2, "BRA", 13, 11, 12, 12, 11, 12, 75])
+	p.append(["Fernandinho", 39, 2, "BRA", 8, 9, 15, 11, 14, 13, 76])
+	p.append(["Léo Godoy", 29, 1, "BRA", 13, 7, 10, 10, 12, 12, 74])
+	p.append(["Luciano Arriagada", 23, 3, "CHI", 14, 13, 10, 12, 6, 11, 73])
+	return p
+
+static func _bahia() -> Array:
+	var p = []
+	p.append(["Luciano Juba", 25, 3, "BRA", 14, 14, 13, 15, 8, 12, 79])
+	p.append(["Ademir", 30, 3, "BRA", 15, 14, 12, 14, 7, 11, 77])
+	p.append(["Michel Araujo", 28, 2, "URU", 12, 12, 14, 13, 11, 13, 78])
+	p.append(["Erick", 26, 2, "BRA", 12, 11, 13, 12, 13, 14, 78])
+	p.append(["Acevedo", 25, 2, "URU", 12, 9, 13, 11, 15, 14, 79])
+	p.append(["Caio Alexandre", 25, 2, "BRA", 11, 10, 13, 11, 13, 13, 76])
+	p.append(["Kanu", 27, 1, "BRA", 11, 7, 9, 8, 15, 15, 77])
+	p.append(["Xavier", 23, 1, "BRA", 12, 7, 9, 8, 14, 14, 76])
+	p.append(["Ronaldo", 30, 1, "BRA", 13, 8, 10, 9, 14, 13, 76])
+	p.append(["Marcos Felipe", 28, 0, "BRA", 7, 4, 7, 5, 15, 15, 78])
+	p.append(["Danilo Fernandes", 36, 0, "BRA", 7, 4, 7, 5, 14, 14, 76])
+	p.append(["Willian José", 34, 3, "BRA", 11, 16, 11, 12, 7, 13, 77])
+	p.append(["Rodrigo Nestor", 25, 2, "BRA", 12, 11, 14, 12, 11, 11, 76])
+	p.append(["Iago", 25, 3, "BRA", 14, 13, 10, 12, 6, 10, 73])
+	p.append(["Juca", 22, 1, "BRA", 12, 6, 9, 8, 13, 13, 73])
+	p.append(["Lucas Mugni", 34, 2, "ARG", 10, 11, 15, 13, 10, 11, 75])
+	return p
+
+static func _coritiba() -> Array:
+	var p = []
+	p.append(["Breno Lopes", 30, 3, "BRA", 15, 17, 11, 14, 7, 12, 80])
+	p.append(["Pedro Rocha", 23, 3, "BRA", 14, 13, 11, 13, 7, 11, 75])
+	p.append(["Lucas Ronier", 22, 3, "BRA", 15, 12, 10, 13, 6, 10, 73])
+	p.append(["Josué", 25, 2, "BRA", 12, 12, 14, 13, 11, 12, 77])
+	p.append(["Sebastián Gómez", 28, 2, "COL", 12, 10, 13, 11, 14, 14, 78])
+	p.append(["Willian Oliveira", 31, 2, "BRA", 10, 10, 13, 11, 14, 14, 77])
+	p.append(["Bruno Melo", 33, 1, "BRA", 13, 8, 11, 10, 14, 13, 77])
+	p.append(["Maicon", 36, 1, "BRA", 9, 7, 9, 7, 15, 15, 76])
+	p.append(["Jacy", 25, 1, "BRA", 12, 7, 9, 8, 14, 14, 76])
+	p.append(["Tinga", 31, 1, "BRA", 13, 7, 10, 10, 13, 12, 74])
+	p.append(["Pedro Morisco", 23, 0, "BRA", 8, 4, 7, 5, 14, 14, 76])
+	p.append(["Gabriel", 32, 0, "BRA", 7, 4, 6, 5, 14, 15, 76])
+	p.append(["Morelli", 23, 2, "BRA", 13, 11, 12, 12, 10, 11, 74])
+	p.append(["Dellatorre", 32, 3, "BRA", 11, 13, 10, 11, 7, 12, 73])
+	p.append(["Jamerson", 26, 1, "BRA", 13, 7, 9, 9, 12, 12, 73])
+	return p
+
+static func _saopaulo() -> Array:
+	var p = []
+	p.append(["Lucas Moura", 33, 3, "BRA", 16, 14, 15, 17, 6, 11, 82])
+	p.append(["Calleri", 32, 3, "ARG", 13, 17, 11, 13, 7, 14, 80])
+	p.append(["Luciano", 31, 3, "BRA", 13, 15, 13, 14, 8, 12, 79])
+	p.append(["Bobadilla", 27, 2, "PAR", 13, 13, 15, 14, 10, 12, 80])
+	p.append(["Pablo Maia", 24, 2, "BRA", 12, 10, 14, 11, 14, 14, 79])
+	p.append(["Marcos Antônio", 24, 2, "BRA", 13, 11, 14, 13, 11, 12, 77])
+	p.append(["Maik", 25, 1, "BRA", 14, 8, 11, 10, 13, 13, 77])
+	p.append(["Enzo Díaz", 26, 1, "PAR", 14, 8, 12, 11, 13, 13, 78])
+	p.append(["Arboleda", 33, 1, "ECU", 11, 7, 9, 8, 16, 15, 80])
+	p.append(["Alan Franco", 28, 1, "ARG", 11, 7, 10, 8, 15, 15, 79])
+	p.append(["Ferraresi", 27, 1, "VEN", 12, 7, 9, 8, 15, 14, 77])
+	p.append(["Rafael", 35, 0, "BRA", 7, 4, 7, 5, 16, 15, 79])
+	p.append(["Jandrei", 31, 0, "BRA", 7, 4, 7, 5, 14, 15, 76])
+	p.append(["Oscar", 33, 2, "BRA", 12, 13, 16, 15, 9, 10, 80])
+	p.append(["Wellington Rato", 32, 2, "BRA", 13, 12, 14, 14, 9, 11, 77])
+	p.append(["Alisson", 31, 2, "BRA", 12, 10, 13, 12, 12, 13, 77])
+	p.append(["Igor Vinicius", 27, 1, "BRA", 14, 7, 10, 10, 13, 12, 75])
+	p.append(["William Gomes", 19, 3, "BRA", 14, 11, 10, 13, 5, 9, 71])
+	p.append(["Patryck", 22, 1, "BRA", 13, 7, 10, 10, 11, 11, 72])
+	return p
+
+static func _atletico_mg() -> Array:
+	var p = []
+	p.append(["Hulk", 39, 3, "BRA", 13, 18, 13, 15, 7, 15, 83])
+	p.append(["Borré", 29, 3, "COL", 14, 16, 12, 14, 8, 13, 81])
+	p.append(["Alan Patrick", 33, 2, "BRA", 11, 14, 16, 15, 9, 11, 80])
+	p.append(["Gustavo Scarpa", 32, 2, "BRA", 13, 13, 17, 15, 9, 11, 81])
+	p.append(["Zaracho", 28, 2, "ARG", 13, 12, 14, 13, 11, 13, 79])
+	p.append(["Bruno Gomes", 27, 1, "BRA", 13, 7, 10, 9, 14, 13, 76])
+	p.append(["Félix Torres", 29, 1, "ECU", 11, 7, 9, 8, 16, 15, 80])
+	p.append(["Mercado", 37, 1, "ARG", 10, 7, 9, 7, 15, 14, 76])
+	p.append(["Bernabei", 24, 1, "ARG", 14, 8, 11, 11, 13, 12, 76])
+	p.append(["Rochet", 32, 0, "URU", 7, 4, 7, 5, 16, 16, 80])
+	p.append(["Everson", 34, 0, "BRA", 7, 4, 7, 5, 15, 15, 78])
+	p.append(["Vitinho", 25, 3, "BRA", 15, 13, 12, 14, 7, 11, 77])
+	p.append(["Igor Gomes", 25, 2, "BRA", 12, 11, 13, 12, 11, 12, 76])
+	p.append(["Fabio Gomes", 26, 3, "BRA", 12, 14, 10, 11, 7, 12, 74])
+	p.append(["Robert", 22, 3, "BRA", 14, 12, 10, 12, 6, 10, 72])
+	p.append(["Alisson", 23, 2, "BRA", 13, 11, 12, 12, 10, 11, 74])
+	return p
+
+static func _corinthians() -> Array:
+	var p = []
+	p.append(["Yuri Alberto", 24, 3, "BRA", 14, 18, 11, 14, 7, 13, 85])
+	p.append(["Memphis Depay", 32, 3, "NED", 15, 17, 15, 17, 7, 13, 85])
+	p.append(["Rodrigo Garro", 28, 2, "ARG", 13, 15, 17, 16, 9, 11, 83])
+	p.append(["Breno Bidon", 22, 2, "BRA", 13, 12, 14, 13, 11, 12, 79])
+	p.append(["Raniele", 29, 2, "BRA", 12, 9, 13, 11, 14, 14, 78])
+	p.append(["Carrillo", 33, 2, "PER", 13, 11, 14, 13, 12, 13, 79])
+	p.append(["Matheus Bidu", 25, 1, "BRA", 14, 8, 11, 11, 13, 12, 77])
+	p.append(["André Ramalho", 33, 1, "BRA", 11, 7, 10, 8, 15, 15, 78])
+	p.append(["Cacá", 25, 1, "BRA", 12, 7, 9, 8, 15, 15, 78])
+	p.append(["Matheuzinho", 24, 1, "BRA", 14, 7, 11, 11, 13, 12, 76])
+	p.append(["Hugo Souza", 25, 0, "BRA", 8, 4, 7, 5, 15, 15, 78])
+	p.append(["Talles Magno", 22, 3, "BRA", 15, 13, 12, 15, 6, 10, 76])
+	p.append(["Igor Coronado", 32, 2, "BRA", 12, 13, 15, 14, 9, 10, 77])
+	p.append(["Pedro Henrique", 22, 3, "BRA", 14, 13, 11, 12, 7, 11, 74])
+	p.append(["Ryan", 20, 2, "BRA", 12, 10, 12, 11, 10, 11, 73])
+	p.append(["Giovane", 22, 3, "BRA", 14, 13, 10, 12, 6, 11, 73])
+	p.append(["Palacios", 23, 1, "ARG", 13, 7, 10, 10, 12, 12, 73])
+	return p
+
+static func _cruzeiro() -> Array:
+	var p = []
+	p.append(["Kaio Jorge", 24, 3, "BRA", 14, 18, 11, 14, 7, 13, 84])
+	p.append(["Matheus Pereira", 28, 2, "BRA", 12, 15, 18, 16, 8, 11, 84])
+	p.append(["Gerson", 29, 2, "BRA", 12, 12, 16, 14, 13, 14, 82])
+	p.append(["Lucas Romero", 30, 2, "ARG", 12, 10, 14, 12, 14, 14, 79])
+	p.append(["Lucas Silva", 31, 2, "BRA", 10, 9, 14, 11, 14, 13, 77])
+	p.append(["William", 29, 1, "BRA", 14, 8, 11, 10, 14, 12, 77])
+	p.append(["Fabrício Bruno", 30, 1, "BRA", 11, 7, 10, 8, 16, 15, 80])
+	p.append(["Jonathan Jesus", 22, 1, "BRA", 12, 7, 9, 8, 14, 14, 76])
+	p.append(["Kaiki", 22, 1, "BRA", 14, 8, 10, 10, 12, 12, 75])
+	p.append(["Cássio", 37, 0, "BRA", 6, 4, 7, 5, 16, 16, 79])
+	p.append(["Anderson", 25, 0, "BRA", 7, 4, 7, 5, 14, 14, 76])
+	p.append(["Arroyo", 25, 3, "ECU", 15, 13, 12, 14, 7, 11, 77])
+	p.append(["Walace", 29, 2, "BRA", 11, 9, 13, 11, 14, 14, 77])
+	p.append(["Vitinho", 26, 3, "BRA", 15, 12, 11, 13, 7, 10, 74])
+	p.append(["Zé Ivaldo", 27, 1, "BRA", 11, 7, 9, 8, 14, 14, 75])
+	p.append(["Edu", 24, 3, "BRA", 13, 12, 10, 11, 6, 10, 71])
+	return p
+
+static func _botafogo() -> Array:
+	var p = []
+	p.append(["Arthur Cabral", 26, 3, "BRA", 14, 17, 11, 14, 7, 13, 83])
+	p.append(["Luiz Henrique", 25, 3, "BRA", 16, 14, 13, 16, 7, 11, 81])
+	p.append(["Júnior Santos", 30, 3, "BRA", 15, 15, 11, 14, 7, 12, 78])
+	p.append(["Tiquinho Soares", 35, 3, "BRA", 11, 16, 10, 12, 7, 13, 77])
+	p.append(["Danilo", 25, 2, "BRA", 14, 14, 16, 14, 12, 13, 85])
+	p.append(["Gregore", 30, 2, "BRA", 11, 9, 13, 11, 15, 14, 79])
+	p.append(["Marçal", 35, 1, "BRA", 12, 8, 12, 10, 14, 13, 77])
+	p.append(["Alexander Barboza", 29, 1, "ARG", 11, 7, 10, 8, 16, 15, 79])
+	p.append(["Lucas Halter", 24, 1, "BRA", 11, 7, 9, 8, 15, 14, 77])
+	p.append(["Rafael", 32, 1, "BRA", 13, 7, 10, 9, 13, 12, 74])
+	p.append(["John", 28, 0, "BRA", 8, 4, 7, 5, 16, 15, 79])
+	p.append(["Roberto Fernández", 28, 0, "PAR", 8, 4, 7, 5, 15, 15, 78])
+	p.append(["Carlos Eduardo", 28, 2, "BRA", 13, 14, 15, 14, 9, 11, 79])
+	p.append(["Jacobucci", 23, 2, "BRA", 12, 11, 13, 12, 11, 12, 75])
+	p.append(["Kawan", 22, 1, "BRA", 12, 7, 9, 8, 13, 13, 73])
+	p.append(["Vitinho", 25, 1, "BRA", 14, 7, 10, 10, 12, 12, 74])
+	return p
+
+static func _vasco() -> Array:
+	var p = []
+	p.append(["Philippe Coutinho", 33, 2, "BRA", 12, 15, 17, 16, 8, 10, 83])
+	p.append(["GB", 24, 3, "BRA", 15, 14, 12, 15, 7, 11, 78])
+	p.append(["Andrés Gómez", 22, 3, "COL", 16, 14, 12, 15, 6, 11, 77])
+	p.append(["Nuno Moreira", 27, 3, "POR", 14, 13, 13, 14, 7, 11, 77])
+	p.append(["Thiago Mendes", 33, 2, "BRA", 11, 10, 14, 12, 14, 13, 78])
+	p.append(["Lucas Piton", 24, 1, "BRA", 14, 9, 12, 11, 13, 12, 77])
+	p.append(["Robert Renan", 22, 1, "BRA", 12, 7, 10, 8, 15, 14, 77])
+	p.append(["Cuesta", 32, 1, "COL", 11, 7, 9, 8, 16, 15, 79])
+	p.append(["Paulo Henrique", 28, 1, "BRA", 13, 7, 10, 10, 13, 13, 75])
+	p.append(["Léo Jardim", 29, 0, "BRA", 8, 4, 7, 5, 16, 15, 79])
+	p.append(["Luan", 25, 0, "BRA", 7, 4, 7, 5, 14, 14, 76])
+	p.append(["David", 26, 3, "BRA", 15, 14, 11, 13, 6, 11, 75])
+	p.append(["Adson", 24, 3, "BRA", 14, 12, 11, 13, 7, 11, 74])
+	p.append(["Barros", 24, 2, "BRA", 13, 12, 13, 12, 11, 12, 77])
+	p.append(["João Victor", 26, 1, "BRA", 11, 7, 9, 8, 14, 14, 75])
+	p.append(["Erick Marcus", 21, 3, "BRA", 14, 11, 10, 13, 5, 10, 71])
+	return p
+
+static func _internacional() -> Array:
+	var p = []
+	p.append(["Borré", 29, 3, "COL", 14, 16, 12, 14, 8, 13, 81])
+	p.append(["Carbonero", 25, 3, "COL", 15, 13, 13, 15, 8, 11, 79])
+	p.append(["Alan Patrick", 33, 2, "BRA", 11, 14, 16, 15, 9, 11, 80])
+	p.append(["Thiago Maia", 27, 2, "BRA", 12, 10, 14, 12, 14, 14, 79])
+	p.append(["Rodrigo Villagra", 25, 2, "ARG", 13, 10, 13, 11, 14, 14, 78])
+	p.append(["Bruno Henrique", 35, 2, "BRA", 10, 11, 14, 11, 14, 14, 78])
+	p.append(["Wesley", 23, 3, "BRA", 15, 13, 11, 14, 7, 11, 76])
+	p.append(["Bruno Gomes", 27, 1, "BRA", 13, 7, 10, 9, 14, 13, 76])
+	p.append(["Mercado", 37, 1, "ARG", 10, 7, 9, 7, 15, 14, 76])
+	p.append(["Félix Torres", 29, 1, "ECU", 11, 7, 9, 8, 16, 15, 80])
+	p.append(["Bernabei", 24, 1, "ARG", 14, 8, 11, 11, 13, 12, 76])
+	p.append(["Fabrício Bustos", 28, 1, "ARG", 14, 8, 11, 10, 14, 12, 77])
+	p.append(["Rochet", 32, 0, "URU", 7, 4, 7, 5, 16, 16, 80])
+	p.append(["Ivan", 27, 0, "BRA", 7, 4, 7, 5, 14, 14, 76])
+	p.append(["Vitinho", 25, 3, "BRA", 15, 13, 11, 14, 7, 11, 76])
+	p.append(["De Pena", 33, 2, "URU", 11, 11, 14, 12, 12, 13, 77])
+	p.append(["Lucca", 22, 3, "BRA", 14, 12, 10, 12, 6, 10, 72])
+	return p
+
+static func _santos() -> Array:
+	var p = []
+	p.append(["Neymar", 34, 3, "BRA", 16, 18, 17, 19, 6, 12, 89])
+	p.append(["Gabigol", 30, 3, "BRA", 14, 18, 12, 15, 7, 13, 84])
+	p.append(["Rollheiser", 26, 2, "ARG", 14, 14, 15, 16, 9, 11, 81])
+	p.append(["Barreal", 26, 2, "ARG", 15, 12, 14, 15, 10, 12, 80])
+	p.append(["Willian Arão", 32, 2, "BRA", 11, 10, 14, 11, 15, 14, 79])
+	p.append(["João Schmidt", 31, 2, "BRA", 11, 10, 13, 11, 14, 13, 77])
+	p.append(["Souza", 28, 1, "BRA", 12, 7, 10, 8, 15, 14, 77])
+	p.append(["Zé Ivaldo", 27, 1, "BRA", 11, 7, 9, 8, 14, 14, 75])
+	p.append(["Adonis Frías", 26, 1, "ARG", 12, 7, 10, 8, 15, 14, 77])
+	p.append(["Igor Vinicius", 27, 1, "BRA", 14, 7, 10, 10, 13, 12, 75])
+	p.append(["Gabriel Brazão", 24, 0, "BRA", 8, 4, 7, 5, 15, 14, 77])
+	p.append(["Lucas Braga", 28, 3, "BRA", 14, 13, 10, 13, 7, 11, 74])
+	p.append(["Weslley Patati", 21, 3, "BRA", 15, 13, 11, 14, 5, 10, 73])
+	p.append(["Diego Pituca", 33, 2, "BRA", 10, 9, 13, 10, 14, 13, 75])
+	p.append(["Alison", 27, 2, "BRA", 11, 9, 12, 10, 14, 13, 74])
+	p.append(["Júlio Furch", 35, 3, "ARG", 10, 15, 10, 11, 7, 13, 74])
+	p.append(["Marcelo", 22, 2, "BRA", 13, 11, 12, 12, 10, 11, 74])
+	return p
+
+static func _gremio() -> Array:
+	var p = []
+	p.append(["Carlos Vinícius", 31, 3, "BRA", 13, 17, 11, 13, 7, 14, 81])
+	p.append(["Martin Braithwaite", 33, 3, "DEN", 14, 16, 13, 14, 8, 13, 81])
+	p.append(["Tete", 26, 3, "BRA", 16, 14, 13, 16, 7, 11, 81])
+	p.append(["Cristaldo", 29, 2, "ARG", 13, 14, 16, 15, 10, 12, 82])
+	p.append(["Edenilson", 35, 2, "BRA", 11, 13, 15, 13, 12, 13, 80])
+	p.append(["Arthur", 29, 2, "BRA", 12, 10, 15, 13, 13, 12, 79])
+	p.append(["Mathías Villasanti", 28, 2, "PAR", 13, 11, 14, 12, 14, 14, 80])
+	p.append(["Gustavo Cuéllar", 33, 2, "COL", 11, 9, 13, 11, 15, 14, 78])
+	p.append(["Walter Kannemann", 35, 1, "ARG", 10, 7, 9, 7, 16, 15, 78])
+	p.append(["Wagner Leonardo", 25, 1, "BRA", 12, 7, 9, 8, 15, 15, 78])
+	p.append(["Caio Paulista", 26, 1, "BRA", 14, 8, 11, 10, 13, 13, 77])
+	p.append(["Marcos Rocha", 36, 1, "BRA", 12, 7, 11, 10, 14, 13, 76])
+	p.append(["Weverton", 37, 0, "BRA", 7, 4, 7, 5, 16, 15, 79])
+	p.append(["Cristian Pavón", 30, 3, "ARG", 16, 14, 12, 15, 7, 11, 79])
+	p.append(["Francis Amuzu", 25, 3, "BEL", 16, 13, 12, 15, 7, 11, 78])
+	p.append(["Miguel Monsalve", 22, 2, "COL", 14, 12, 13, 13, 10, 11, 76])
+	p.append(["Alexander Aravena", 24, 3, "CHI", 14, 13, 11, 13, 7, 11, 75])
+	p.append(["Fabián Balbuena", 33, 1, "PAR", 10, 7, 9, 7, 15, 15, 76])
+	return p
+
+static func _sport_recife() -> Array:
+	var p = []
+	p.append(["Lukinha", 26, 3, "BRA", 14, 14, 11, 13, 7, 11, 76])
+	p.append(["Hernane Brocador", 35, 3, "BRA", 11, 15, 10, 11, 7, 13, 75])
+	p.append(["Lucas Lima", 34, 2, "BRA", 11, 12, 16, 14, 9, 10, 78])
+	p.append(["Fabrício", 26, 2, "BRA", 13, 11, 12, 12, 12, 13, 77])
+	p.append(["Pedro Henrique", 28, 2, "BRA", 12, 10, 13, 11, 13, 13, 76])
+	p.append(["Lucas Ventura", 25, 1, "BRA", 12, 7, 9, 8, 14, 14, 76])
+	p.append(["Alisson", 27, 1, "BRA", 13, 7, 10, 9, 14, 13, 75])
+	p.append(["Rafael Thyere", 31, 1, "BRA", 11, 7, 9, 8, 15, 14, 76])
+	p.append(["Adryelson", 26, 1, "BRA", 12, 7, 9, 8, 15, 14, 77])
+	p.append(["Caíque França", 29, 0, "BRA", 8, 4, 7, 5, 15, 14, 77])
+	p.append(["Denis", 37, 0, "BRA", 6, 4, 7, 5, 14, 14, 75])
+	p.append(["Riquelmo", 23, 3, "BRA", 14, 12, 10, 12, 6, 10, 72])
+	p.append(["Julinho", 22, 3, "BRA", 15, 12, 10, 13, 6, 10, 73])
+	p.append(["Fabrício", 23, 1, "BRA", 13, 7, 10, 9, 12, 12, 73])
+	return p
+
+static func _fortaleza() -> Array:
+	var p = []
+	p.append(["Juan Lucero", 33, 3, "ARG", 13, 16, 11, 13, 7, 13, 79])
+	p.append(["Rômulo", 29, 3, "BRA", 14, 14, 11, 13, 7, 12, 77])
+	p.append(["João Lopão", 24, 2, "BRA", 13, 12, 13, 12, 11, 12, 77])
+	p.append(["Caio Alexandre", 26, 2, "BRA", 12, 10, 13, 11, 13, 13, 76])
+	p.append(["Zé Welison", 29, 2, "BRA", 11, 10, 13, 11, 14, 14, 77])
+	p.append(["Tinga", 32, 1, "BRA", 13, 7, 10, 10, 13, 12, 74])
+	p.append(["Manoel", 34, 1, "BRA", 10, 7, 9, 8, 15, 15, 77])
+	p.append(["Brint", 25, 1, "BRA", 11, 7, 9, 8, 14, 14, 76])
+	p.append(["Felipe Jonatan", 27, 1, "BRA", 14, 8, 11, 10, 13, 12, 76])
+	p.append(["João Ricardo", 36, 0, "BRA", 7, 4, 7, 5, 15, 15, 78])
+	p.append(["Fernando Miguel", 39, 0, "BRA", 6, 4, 7, 5, 14, 14, 75])
+	p.append(["Moisés", 25, 3, "BRA", 15, 13, 11, 13, 7, 11, 75])
+	p.append(["Hércules", 24, 2, "BRA", 12, 11, 12, 12, 11, 12, 75])
+	p.append(["Kaua", 22, 1, "BRA", 13, 7, 10, 9, 12, 12, 73])
+	return p
+
+static func _ceara() -> Array:
+	var p = []
+	p.append(["Orlando", 30, 3, "BRA", 12, 12, 10, 11, 7, 11, 73])
+	p.append(["Pietro", 26, 3, "BRA", 14, 13, 11, 13, 7, 11, 75])
+	p.append(["Janderson", 27, 3, "BRA", 14, 13, 11, 12, 7, 11, 74])
+	p.append(["Richard", 30, 2, "BRA", 12, 10, 13, 12, 12, 13, 76])
+	p.append(["Felipe", 30, 2, "BRA", 11, 9, 12, 11, 13, 13, 75])
+	p.append(["Jean Irmer", 28, 2, "BRA", 12, 10, 13, 11, 12, 12, 75])
+	p.append(["David", 28, 1, "BRA", 13, 7, 10, 9, 13, 13, 75])
+	p.append(["Luiz Otávio", 36, 1, "BRA", 9, 7, 9, 7, 15, 15, 76])
+	p.append(["Messias", 27, 1, "BRA", 11, 7, 9, 8, 14, 14, 75])
+	p.append(["Bruno", 24, 1, "BRA", 13, 7, 10, 10, 12, 12, 73])
+	p.append(["Richard", 32, 0, "BRA", 8, 4, 7, 5, 14, 14, 76])
+	p.append(["Kadu", 26, 0, "BRA", 7, 4, 7, 5, 14, 14, 75])
+	p.append(["Erick", 23, 3, "BRA", 14, 12, 10, 12, 6, 10, 72])
+	p.append(["João Pedro", 22, 2, "BRA", 13, 11, 12, 12, 10, 11, 74])
+	p.append(["Kaique", 23, 1, "BRA", 12, 6, 9, 8, 13, 13, 73])
+	return p
+
+static func _goias() -> Array:
+	var p = []
+	p.append(["Pedro Raul", 28, 3, "BRA", 12, 15, 10, 12, 7, 13, 77])
+	p.append(["Danilo", 27, 3, "BRA", 14, 13, 11, 13, 7, 11, 75])
+	p.append(["Rafael", 29, 3, "BRA", 14, 13, 11, 12, 7, 11, 74])
+	p.append(["Marcelo", 32, 2, "BRA", 11, 10, 14, 12, 13, 13, 77])
+	p.append(["Luís Oyama", 28, 2, "BRA", 11, 9, 12, 11, 13, 13, 75])
+	p.append(["Edson", 32, 2, "BRA", 10, 10, 13, 11, 14, 13, 76])
+	p.append(["David Duarte", 29, 1, "BRA", 11, 7, 9, 8, 15, 14, 76])
+	p.append(["Lucas Halter", 24, 1, "BRA", 11, 7, 9, 8, 15, 14, 77])
+	p.append(["Joh", 27, 1, "BRA", 13, 7, 10, 10, 13, 12, 74])
+	p.append(["Tadeu", 32, 0, "BRA", 8, 4, 7, 5, 15, 15, 78])
+	p.append(["Marcelo Rangel", 29, 0, "BRA", 7, 4, 7, 5, 14, 14, 75])
+	p.append(["Anderson", 24, 3, "BRA", 14, 12, 10, 12, 6, 10, 72])
+	p.append(["Eduardo", 23, 2, "BRA", 12, 11, 12, 11, 11, 11, 73])
+	p.append(["Hugo", 22, 1, "BRA", 13, 7, 10, 9, 12, 12, 73])
+	return p
+
+static func _cuiaba() -> Array:
+	var p = []
+	p.append(["Deyverson", 33, 3, "BRA", 12, 15, 10, 12, 7, 13, 77])
+	p.append(["Lucas", 30, 3, "BRA", 14, 13, 11, 12, 7, 11, 74])
+	p.append(["Filipe Augusto", 31, 2, "BRA", 11, 10, 14, 11, 13, 13, 76])
+	p.append(["Altaír", 33, 2, "BRA", 11, 9, 12, 11, 13, 13, 74])
+	p.append(["Fernando Sobral", 31, 2, "BRA", 11, 10, 13, 11, 13, 13, 75])
+	p.append(["Mateusinho", 25, 1, "BRA", 13, 7, 10, 9, 14, 13, 75])
+	p.append(["Alan Empereur", 30, 1, "ITA", 11, 7, 9, 8, 15, 15, 77])
+	p.append(["Marllon", 32, 1, "BRA", 11, 7, 9, 8, 14, 14, 75])
+	p.append(["Sobral", 28, 1, "BRA", 13, 7, 10, 10, 13, 12, 74])
+	p.append(["Walter", 37, 0, "BRA", 6, 4, 7, 5, 15, 15, 76])
+	p.append(["Vinícius", 26, 0, "BRA", 7, 4, 7, 5, 14, 14, 75])
+	p.append(["Rodriguinho", 25, 3, "BRA", 14, 12, 11, 13, 6, 10, 73])
+	p.append(["Jonathan", 24, 3, "BRA", 14, 12, 10, 12, 6, 10, 72])
+	p.append(["Gabriel", 23, 2, "BRA", 12, 10, 12, 11, 11, 12, 73])
+	return p

@@ -1,0 +1,51 @@
+name: Sugerir funcionalidade
+description: Proponha uma nova ideia ou melhoria para o jogo
+title: "[Sugestão]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema ou necessidade essa ideia resolve?
+      description: Descreva a situação atual e o que poderia melhorar.
+    validations:
+      required: true
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+      description: Como você imagina a funcionalidade funcionando no jogo?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Outras abordagens que você pensou
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área do jogo
+      options:
+        - Copa do Brasil
+        - Campeonato Brasileiro / Liga
+        - Elenco & Tática
+        - Transferências
+        - Comissão Técnica
+        - Categoria de Base
+        - Patrocinadores / Finanças / Estádio
+        - Partidas / Simulação
+        - Interface / UX
+        - Save/Load
+        - Outra
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Referências, jogos similares, prints ou esboços
+    validations:
+      required: false

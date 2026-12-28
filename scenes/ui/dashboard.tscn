@@ -1,0 +1,168 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpf7aavvxlt4g"]
+
+[ext_resource type="Script" path="res://scripts/ui/dashboard.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://ch3ewk20fgp5s" path="res://scenes/ui/match_detail.tscn" id="2"]
+[ext_resource type="Script" path="res://theme/theme.gd" id="3"]
+
+[node name="Dashboard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("1")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="TopBarBg" type="ColorRect" parent="TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.09, 0.11, 1)
+
+[node name="Margin" type="MarginContainer" parent="TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="HBox" type="HBoxContainer" parent="TopBar/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ClubIcon" type="Label" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "⚽"
+
+[node name="ClubName" type="Label" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Clube"
+
+[node name="CompetitionLabel" type="Label" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = ""
+
+[node name="Spacer" type="Control" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RoundLabel" type="Label" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Rodada 0/38"
+
+[node name="BalanceLabel" type="Label" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = ""
+
+[node name="MainHBox" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 48.0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Sidebar" type="PanelContainer" parent="MainHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="SidebarBg" type="ColorRect" parent="MainHBox/Sidebar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.05, 0.08, 1)
+
+[node name="Margin" type="MarginContainer" parent="MainHBox/Sidebar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="MainHBox/Sidebar/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LogoContainer" type="HBoxContainer" parent="MainHBox/Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LogoLabel" type="Label" parent="MainHBox/Sidebar/Margin/VBox/LogoContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PF"
+add_theme_color_override("font_color", Color(0.14, 0.53, 0.21, 1))
+
+[node name="GameTitle" type="Label" parent="MainHBox/Sidebar/Margin/VBox/LogoContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "PROFOOT"
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="NavContainer" type="VBoxContainer" parent="MainHBox/Sidebar/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="Control" parent="MainHBox/Sidebar/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VersionLabel" type="Label" parent="MainHBox/Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "v0.1.0"
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="Content" type="PanelContainer" parent="MainHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentBg" type="ColorRect" parent="MainHBox/Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.06, 0.09, 1)
+
+[node name="Margin" type="MarginContainer" parent="MainHBox/Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainHBox/Content/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PageContainer" type="VBoxContainer" parent="MainHBox/Content/Margin/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="MatchDetailPopup" parent="." instance=ExtResource("2")]
+visible = false

@@ -1,0 +1,119 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3xt7qvyc4vl3"]
+
+[ext_resource type="Script" path="res://scripts/ui/squad_screen.gd" id="1_tvbqa"]
+[ext_resource type="PackedScene" uid="uid://dakgb4tp87y67" path="res://scenes/ui/player_detail_popup.tscn" id="2"]
+
+[node name="SquadScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("1_tvbqa")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 48)
+
+[node name="TopBarBg" type="ColorRect" parent="VBoxContainer/TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.09, 0.11, 1)
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer/TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/TopBar/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Elenco - Defina seu time titular"
+
+[node name="Spacer" type="Control" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InfoLabel" type="Label" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = ""
+
+[node name="Content" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="VBoxContainer/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ActionBar" type="HBoxContainer" parent="VBoxContainer/Content/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FormacaoOpt" type="OptionButton" parent="VBoxContainer/Content/VBox/ActionBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+
+[node name="ConfirmBtn" type="Button" parent="VBoxContainer/Content/VBox/ActionBar"]
+layout_mode = 2
+text = "Confirmar Elenco"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerList" type="VBoxContainer" parent="VBoxContainer/Content/VBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BottomBar" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 36)
+
+[node name="BottomBarBg" type="ColorRect" parent="VBoxContainer/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.09, 0.11, 1)
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+
+[node name="InfoLabelBottom" type="Label" parent="VBoxContainer/BottomBar/Margin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Clique no nome do jogador para detalhes"
+
+[node name="PlayerDetailPopup" parent="." instance=ExtResource("2")]
+visible = false

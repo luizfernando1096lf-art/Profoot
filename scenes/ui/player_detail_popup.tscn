@@ -1,0 +1,153 @@
+[gd_scene load_steps=2 format=3 uid="uid://dakgb4tp87y67"]
+
+[ext_resource type="Script" path="res://scripts/ui/player_detail.gd" id="1"]
+
+[node name="PlayerDetailPopup" type="PanelContainer"]
+anchors_preset = 0
+offset_left = 140.0
+offset_top = 60.0
+offset_right = 1140.0
+offset_bottom = 660.0
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -60.0
+offset_right = 140.0
+offset_bottom = 60.0
+color = Color(0, 0, 0, 0.6)
+mouse_filter = 1
+z_index = -1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 40)
+
+[node name="TopBarBg" type="ColorRect" parent="VBoxContainer/TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.09, 0.11, 1)
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer/TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/TopBar/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="NameLabel" type="Label" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Jogador"
+
+[node name="Spacer" type="Control" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseBtn" type="Button" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+text = "X"
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="VBoxContainer/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="PosAgeOverall" type="Label" parent="VBoxContainer/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "Posicao | Idade | Overall"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InnerVBox" type="VBoxContainer" parent="VBoxContainer/Margin/VBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="StatsGrid" type="GridContainer" parent="VBoxContainer/Margin/VBox/ScrollContainer/InnerVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 4
+
+[node name="ExtraGrid" type="GridContainer" parent="VBoxContainer/Margin/VBox/ScrollContainer/InnerVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 4
+
+[node name="SeasonStatsGrid" type="GridContainer" parent="VBoxContainer/Margin/VBox/ScrollContainer/InnerVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 4
+
+[node name="ButtonBar" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 48)
+
+[node name="ButtonBarBg" type="ColorRect" parent="VBoxContainer/ButtonBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.09, 0.11, 1)
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer/ButtonBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/ButtonBar/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="RenewBtn" type="Button" parent="VBoxContainer/ButtonBar/Margin/HBox"]
+layout_mode = 2
+text = "Renovar Contrato"
+
+[node name="SellBtn" type="Button" parent="VBoxContainer/ButtonBar/Margin/HBox"]
+layout_mode = 2
+text = "Vender Jogador"

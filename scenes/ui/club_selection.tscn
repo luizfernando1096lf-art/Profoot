@@ -1,0 +1,128 @@
+[gd_scene load_steps=2 format=3 uid="uid://bji2l17qv5vbq"]
+
+[ext_resource type="Script" path="res://scripts/ui/club_selection.gd" id="1_fwqpg"]
+
+[node name="ClubSelection" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("1_fwqpg")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.06, 0.09, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 56)
+
+[node name="TopBarBg" type="ColorRect" parent="VBoxContainer/TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.09, 0.11, 1)
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer/TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/TopBar/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Selecione seu clube"
+theme_override_colors/font_color = Color(0.14, 0.53, 0.21, 1)
+
+[node name="Spacer" type="Control" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InfoLabel" type="Label" parent="VBoxContainer/TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Escolha o clube para comandar"
+
+[node name="Content" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="VBoxContainer/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ClubGrid" type="GridContainer" parent="VBoxContainer/Content/VBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+custom_minimum_size = Vector2(0, 0)
+
+[node name="BottomBar" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 48)
+
+[node name="BottomBarBg" type="ColorRect" parent="VBoxContainer/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.09, 0.11, 1)
+
+[node name="Margin" type="MarginContainer" parent="VBoxContainer/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/BottomBar/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ConfirmBtn" type="Button" parent="VBoxContainer/BottomBar/Margin/HBox"]
+layout_mode = 2
+text = "Confirmar Clube"
+
+[node name="Spacer" type="Control" parent="VBoxContainer/BottomBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InfoLabelBottom" type="Label" parent="VBoxContainer/BottomBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Selecione o clube que deseja treinar"

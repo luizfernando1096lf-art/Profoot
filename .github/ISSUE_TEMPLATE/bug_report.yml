@@ -1,0 +1,59 @@
+name: Reportar bug
+description: Informe um problema ou comportamento inesperado no jogo
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! Preencha o máximo de informações possível.
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição do problema
+      description: O que aconteceu? O que você esperava que acontecesse?
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passo a passo para reproduzir
+      placeholder: |
+        1. Abrir o jogo
+        2. Iniciar novo jogo com o clube X
+        3. Avançar rodada
+        4. ...
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do jogo
+      description: Ex.: 0.1.0 (ou o hash do commit se estiver rodando do código-fonte)
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema operacional
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Prints, vídeos ou logs
+      description: Arraste arquivos aqui ou cole mensagens de erro relevantes
+    validations:
+      required: false
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Save usado, temporada/rodada, clube, etc.
+    validations:
+      required: false
